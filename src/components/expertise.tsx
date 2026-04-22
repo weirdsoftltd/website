@@ -5,7 +5,7 @@ import { Layout, Shield, Zap } from "lucide-react"
 const Expertise = () => {
   return (
     <div className="border-b border-t ">
-      <div className="max-w-6xl mx-auto px-5 sm:px-10 sm:border-l sm:border-r py-20">
+      <div className="max-w-6xl mx-auto px-5 xl:px-0 py-20">
         <p
           className="text-overline flex items-center gap-2 text-muted-foreground"
           aria-hidden="true"
@@ -60,23 +60,23 @@ const Expertise = () => {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
-          <div className="py-5">
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-0 sm:gap-5">
+          <div className="py-5 text-center">
             <p className="text-sm text-muted-foreground">Foundation</p>
             <p className="text-white text-2xl mt-1 font-bold">Est. 2022</p>
           </div>
 
-          <div className="py-5">
+          <div className="py-5 text-center">
             <p className="text-sm text-muted-foreground">Origin</p>
             <p className="text-white text-2xl mt-1 font-bold">UK-Based</p>
           </div>
 
-          <div className="py-5">
+          <div className="py-5 text-center">
             <p className="text-sm text-muted-foreground">Impact</p>
             <p className="text-white text-2xl mt-1 font-bold">5+ Projects</p>
           </div>
 
-          <div className="py-5">
+          <div className="py-5 text-center">
             <p className="text-sm text-muted-foreground">Success</p>
             <p className="text-white text-2xl mt-1 font-bold">100% CSAT</p>
           </div>

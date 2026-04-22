@@ -1,5 +1,6 @@
 "use client"
 
+import CTA from "@/components/cta"
 import Expertise from "@/components/expertise"
 import Hero from "@/components/hero"
 import Location from "@/components/location"
@@ -9,7 +10,8 @@ const page = () => {
     <div>
       <Hero />
       <Expertise />
-      <Location />
+      <CTA />
+      {/*<Location />*/}
     </div>
   )
 }
