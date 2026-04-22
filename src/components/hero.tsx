@@ -8,7 +8,7 @@ const Hero = () => {
     <div>
       <div className="max-w-6xl mx-auto py-20 grid sm:grid-cols-2 md:grid-cols-3 gap-5 px-5 xl:px-0">
         <div className="md:col-span-2 order-1 sm:order-0">
-          <h1 className="font-extrabold uppercase text-white text-4xl md:text-7xl">
+          <h1 className="font-extrabold uppercase text-white text-4xl md:text-8xl">
             Web that
             <br />
             <AuroraText>works.</AuroraText>
