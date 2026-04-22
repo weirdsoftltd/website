@@ -11,9 +11,9 @@ interface SpiralAnimationProps {
 }
 
 const SpiralAnimation: React.FC<SpiralAnimationProps> = ({
-  totalDots = 600,
+  totalDots = 500,
   dotRadius = 2,
-  margin = 2,
+  margin = 0,
   duration = 3,
   dotColor = "#fff",
   backgroundColor = "transparent",

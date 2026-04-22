@@ -25,7 +25,7 @@ const Hero = () => {
           </p>
         </div>
 
-        <div className="relative hidden xl:block">
+        <div className="relative hidden xl:grid place-items-center">
           <SpiralAnimation />
         </div>
       </div>
