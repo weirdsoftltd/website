@@ -3,8 +3,8 @@
 import CTA from "@/components/cta"
 import Expertise from "@/components/expertise"
 import FAQ from "@/components/faq"
+import { Footer } from "@/components/footer"
 import Hero from "@/components/hero"
-import Location from "@/components/location"
 
 const page = () => {
   return (
@@ -13,7 +13,7 @@ const page = () => {
       <Expertise />
       <FAQ />
       <CTA />
-      {/*<Location />*/}
+      <Footer />
     </div>
   )
 }
