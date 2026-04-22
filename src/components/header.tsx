@@ -1,0 +1,28 @@
+"use client"
+
+import Link from "next/link"
+import { Button } from "./ui/button"
+
+const Header = () => {
+  return (
+    <div className="border-b">
+      <div className="flex items-center gap-2 max-w-6xl mx-auto py-5">
+        <Link
+          href={"/"}
+          className="text-white font-bold text-sm tracking-widest uppercase hover:opacity-70"
+        >
+          WEIRDSOFT
+        </Link>
+
+        <Button
+          variant={"outline"}
+          className="text-white uppercase tracking-widest ml-auto"
+        >
+          Start a Project
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+export default Header
