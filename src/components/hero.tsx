@@ -1,7 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import { AuroraText } from "./ui/aurora-text"
+import SpiralAnimation from "./spiral"
 
 const Hero = () => {
   return (
@@ -25,13 +25,8 @@ const Hero = () => {
           </p>
         </div>
 
-        <div className="relative order-0 sm:order-1">
-          <Image
-            src="/cat-removebg.png"
-            width={512}
-            height={512}
-            alt="ASCII Cat"
-          />
+        <div className="relative hidden sm:block">
+          <SpiralAnimation />
         </div>
       </div>
     </div>
