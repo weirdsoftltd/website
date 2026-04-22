@@ -1,9 +1,8 @@
 import type React from "react"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 
 interface SpiralAnimationProps {
   totalDots?: number
-  size?: number
   dotRadius?: number
   margin?: number
   duration?: number
@@ -13,29 +12,38 @@ interface SpiralAnimationProps {
 
 const SpiralAnimation: React.FC<SpiralAnimationProps> = ({
   totalDots = 600,
-  size = 400,
   dotRadius = 2,
   margin = 2,
   duration = 3,
   dotColor = "#fff",
-  backgroundColor = "#000",
+  backgroundColor = "transparent",
 }) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
+  const [size, setSize] = useState(0)
 
+  // Track container size with ResizeObserver
   useEffect(() => {
-    if (!svgRef.current) return
+    if (!containerRef.current) return
+    const observer = new ResizeObserver((entries) => {
+      const { width } = entries[0].contentRect
+      setSize(Math.floor(width))
+    })
+    observer.observe(containerRef.current)
+    return () => observer.disconnect()
+  }, [])
 
+  // Redraw SVG whenever size or other props change
+  useEffect(() => {
+    if (!svgRef.current || size === 0) return
     const svg = svgRef.current
-    const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5)) // 2π/φ²
+    const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
     const CENTER = size / 2
     const MAX_RADIUS = CENTER - margin - dotRadius
     const svgNS = "http://www.w3.org/2000/svg"
 
-    // Clear any existing content
     svg.innerHTML = ""
 
-    // Generate & animate dots
     for (let i = 0; i < totalDots; i++) {
       const idx = i + 0.5
       const frac = idx / totalDots
@@ -44,7 +52,6 @@ const SpiralAnimation: React.FC<SpiralAnimationProps> = ({
       const x = CENTER + r * Math.cos(theta)
       const y = CENTER + r * Math.sin(theta)
 
-      // Perfect SVG circle
       const c = document.createElementNS(svgNS, "circle")
       c.setAttribute("cx", x.toString())
       c.setAttribute("cy", y.toString())
@@ -53,7 +60,6 @@ const SpiralAnimation: React.FC<SpiralAnimationProps> = ({
       c.setAttribute("opacity", "0.6")
       svg.appendChild(c)
 
-      // Radius pulse
       const animR = document.createElementNS(svgNS, "animate")
       animR.setAttribute("attributeName", "r")
       animR.setAttribute(
@@ -67,7 +73,6 @@ const SpiralAnimation: React.FC<SpiralAnimationProps> = ({
       animR.setAttribute("keySplines", "0.4 0 0.6 1;0.4 0 0.6 1")
       c.appendChild(animR)
 
-      // Opacity pulse
       const animO = document.createElementNS(svgNS, "animate")
       animO.setAttribute("attributeName", "opacity")
       animO.setAttribute("values", "0.3;1;0.3")
@@ -78,21 +83,20 @@ const SpiralAnimation: React.FC<SpiralAnimationProps> = ({
       animO.setAttribute("keySplines", "0.4 0 0.6 1;0.4 0 0.6 1")
       c.appendChild(animO)
     }
-  }, [totalDots, size, dotRadius, margin, duration, dotColor])
+  }, [size, totalDots, dotRadius, margin, duration, dotColor])
 
   return (
     <div
       ref={containerRef}
-      className="w-full aspect-square flex items-center justify-center overflow-hidden"
+      style={{ width: "100%", aspectRatio: "1 / 1", backgroundColor }}
     >
-      <div style={{ width: size, height: size }}>
-        <svg
-          ref={svgRef}
-          width={size}
-          height={size}
-          viewBox={`0 0 ${size} ${size}`}
-        />
-      </div>
+      <svg
+        ref={svgRef}
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        style={{ display: "block" }}
+      />
     </div>
   )
 }

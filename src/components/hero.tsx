@@ -6,9 +6,9 @@ import SpiralAnimation from "./spiral"
 const Hero = () => {
   return (
     <div>
-      <div className="max-w-6xl mx-auto py-20 grid sm:grid-cols-2 md:grid-cols-3 gap-5 px-5 xl:px-0">
-        <div className="md:col-span-2 order-1 sm:order-0">
-          <h1 className="font-extrabold uppercase text-white text-4xl md:text-8xl">
+      <div className="max-w-6xl mx-auto py-20 grid md:grid-cols-3 gap-5 px-5 xl:px-0">
+        <div className="md:col-span-2">
+          <h1 className="font-extrabold uppercase text-white text-4xl sm:text-7xl md:text-8xl">
             Web that
             <br />
             <AuroraText>works.</AuroraText>
@@ -25,7 +25,7 @@ const Hero = () => {
           </p>
         </div>
 
-        <div className="relative hidden sm:block">
+        <div className="relative hidden md:block">
           <SpiralAnimation />
         </div>
       </div>
