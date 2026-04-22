@@ -6,7 +6,7 @@ import SpiralAnimation from "./spiral"
 const Hero = () => {
   return (
     <div>
-      <div className="max-w-6xl mx-auto py-20 grid xl:grid-cols-3 gap-5 px-5 xl:px-0">
+      <div className="max-w-6xl mx-auto py-32 grid xl:grid-cols-3 gap-5 px-5 xl:px-0">
         <div className="md:col-span-2">
           <h1 className="font-extrabold uppercase text-white text-5xl sm:text-7xl md:text-8xl">
             Web that

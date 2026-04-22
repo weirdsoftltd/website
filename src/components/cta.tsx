@@ -1,5 +1,4 @@
 "use client"
-
 import { Button } from "./ui/button"
 import { TextAnimate } from "./ui/text-animate"
 
@@ -12,18 +11,15 @@ const CTA = () => {
           <span>Lets Build Together</span>
           <span className="w-10 h-0.5 bg-muted" />
         </p>
-
-        <p className="text-3xl sm:text-5xl md:text-8xl text-center font-black tracking-tight uppercase mt-5">
+        <div className="text-3xl sm:text-5xl md:text-8xl text-center font-black tracking-tight uppercase mt-5">
           <div className="max-w-3xl text-center mx-auto">
             <TextAnimate>Ready to build something weird?</TextAnimate>
           </div>
-        </p>
-
+        </div>
         <p className="max-w-[45ch] mx-auto text-center text-muted-foreground mt-5 font-light">
           Tell us about your project. We'll respond within 24 hours with a clear
           plan, honest pricing, and zero fluff.
         </p>
-
         <div className="flex justify-center flex-wrap items-center gap-3 mt-10">
           <Button
             variant={"outline"}
