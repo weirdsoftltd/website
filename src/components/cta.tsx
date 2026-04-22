@@ -5,7 +5,7 @@ import { TextAnimate } from "./ui/text-animate"
 
 const CTA = () => {
   return (
-    <div className="boder-b">
+    <div className="boder-b border-t">
       <div className="max-w-6xl mx-auto px-5 xl:px-0 py-20">
         <p className="flex items-center justify-center gap-5 text-muted-foreground">
           <span className="w-10 h-0.5 bg-muted" />
