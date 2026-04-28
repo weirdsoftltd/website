@@ -1,3 +1,7 @@
+"use client"
+
+import { useState } from "react"
+
 const TICKER_ITEMS = [
   "Web Development",
   "Web App Development",
@@ -42,12 +46,19 @@ function TickerContent() {
 }
 
 export default function Ticker() {
+  const [paused, setPaused] = useState(false)
+
   return (
     <section
       className="relative overflow-hidden bg-secondary"
       aria-label="Services ticker"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
-      <div className="flex ticker-animate" style={{ width: "max-content" }}>
+      <div
+        className="flex ticker-animate"
+        style={{ width: "max-content", animationPlayState: paused ? "paused" : "running" }}
+      >
         <TickerContent />
         <TickerContent />
         <TickerContent />
