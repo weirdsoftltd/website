@@ -14,11 +14,8 @@ const Header = () => {
           WEIRDSOFT
         </Link>
 
-        <Button
-          variant={"outline"}
-          className="text-white uppercase tracking-widest ml-auto"
-        >
-          Start a Project
+        <Button asChild variant={"outline"} className="text-white uppercase tracking-widest ml-auto">
+          <Link href={"/contact"}>Start a Project</Link>
         </Button>
       </div>
     </div>
