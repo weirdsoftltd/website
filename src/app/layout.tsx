@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Space_Grotesk } from "next/font/google"
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google"
 import "./globals.css"
 import Header from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -8,6 +8,13 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-space-grotesk",
+  display: "swap",
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 })
 
@@ -50,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} scroll-smooth dark`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} scroll-smooth dark`}>
       <body>
         <Header />
         <main>{children}</main>
