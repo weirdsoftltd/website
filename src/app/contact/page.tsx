@@ -1,6 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 
@@ -34,15 +35,33 @@ const contactSchema = z.object({
 type ContactForm = z.infer<typeof contactSchema>
 
 const ContactPage = () => {
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle")
+
   const form = useForm<ContactForm>({
     resolver: zodResolver(contactSchema),
     defaultValues: { name: "", email: "", subject: "", message: "" },
   })
 
-  const handleSubmit = (data: ContactForm) => {
-    window.open(
-      `mailto:hello@weirdsoft.co.uk?subject=${encodeURIComponent(data.subject || "New Inquiry")}&body=${encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`)}`,
-    )
+  const handleSubmit = async (data: ContactForm) => {
+    setStatus("loading")
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      })
+      if (res.status === 429) {
+        setStatus("error")
+        return
+      }
+      if (!res.ok) throw new Error("Failed to send")
+      setStatus("success")
+      form.reset()
+    } catch {
+      setStatus("error")
+    }
   }
 
   const contactInfo = [
@@ -181,10 +200,21 @@ const ContactPage = () => {
             <Button
               type="submit"
               variant="outline"
+              disabled={status === "loading"}
               className="uppercase tracking-widest border-white! hover:bg-white! hover:text-black! px-8 mt-6"
             >
-              Send Message
+              {status === "loading" ? "Sending..." : "Send Message"}
             </Button>
+            {status === "success" && (
+              <p className="text-sm text-green-400 mt-4">
+                Message sent! We&apos;ll get back to you within 24 hours.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="text-sm text-red-400 mt-4">
+                Something went wrong. Please try again or email us directly.
+              </p>
+            )}
           </form>
         </div>
       </div>
