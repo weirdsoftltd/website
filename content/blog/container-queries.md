@@ -4,7 +4,6 @@ date: 2026-03-29
 excerpt: How container queries solve the responsive component problem that media queries couldn't.
 ---
 
-# Container Queries Are Production Ready
 
 Media queries respond to the viewport. Container queries respond to the parent. That distinction changes how we build components.
 

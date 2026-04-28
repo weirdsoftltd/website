@@ -1,5 +1,6 @@
 "use client"
 import { useState } from "react"
+import { motion } from "motion/react"
 import { Minus, Plus } from "lucide-react"
 
 const faqs = [
@@ -37,6 +38,23 @@ const faqs = [
   },
 ]
 
+const containerVariants = {
+  hidden: { opacity: 1 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.06 },
+  },
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4 },
+  },
+}
+
 const FAQ = () => {
   const [open, setOpen] = useState<string | null>(null)
 
@@ -54,12 +72,19 @@ const FAQ = () => {
           FAQ
         </h4>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10"
+        >
           {faqs.map((faq) => {
             const isOpen = open === faq.q
             return (
-              <div
+              <motion.div
                 key={faq.q}
+                variants={itemVariants}
                 className="border border-muted relative overflow-hidden after:absolute after:top-0 after:left-0 after:h-0.5 after:w-full after:bg-white after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
               >
                 <button
@@ -83,10 +108,10 @@ const FAQ = () => {
                     {faq.a}
                   </div>
                 )}
-              </div>
+              </motion.div>
             )
           })}
-        </div>
+        </motion.div>
       </div>
     </div>
   )

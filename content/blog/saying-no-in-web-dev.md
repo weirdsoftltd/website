@@ -4,7 +4,6 @@ date: 2026-02-28
 excerpt: Why declining feature requests, tech choices, and scope creep is essential for delivering quality work.
 ---
 
-# The Art of Saying No in Web Development
 
 Every developer learns to say yes. The best learn when to say no.
 

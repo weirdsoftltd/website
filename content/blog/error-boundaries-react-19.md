@@ -4,7 +4,6 @@ date: 2026-04-12
 excerpt: Beyond the basic Error Boundary — patterns for graceful degradation and crash recovery in modern React.
 ---
 
-# Effective Error Boundaries in React 19
 
 Error boundaries catch thrown exceptions during rendering. React 19 makes them more useful with new capabilities.
 

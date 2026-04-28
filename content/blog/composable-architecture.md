@@ -4,7 +4,6 @@ date: 2026-03-22
 excerpt: How composable architecture lets us build complex features in days instead of weeks.
 ---
 
-# Shipping Faster with Composable Architecture
 
 The best code is the code you don't write. Composable architecture is about assembling features from well-defined, independent pieces.
 

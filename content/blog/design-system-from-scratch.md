@@ -4,7 +4,6 @@ date: 2026-03-12
 excerpt: Lessons learned building a design system that actually gets used by developers and designers alike.
 ---
 
-# Building a Design System from Scratch
 
 Design systems fail when they become museums — documented but unused. Here's how to build one that ships.
 

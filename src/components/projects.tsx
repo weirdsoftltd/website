@@ -32,7 +32,7 @@ const projects = [
 
 const Projects = () => {
   return (
-    <div className="border-t">
+    <div id="projects" className="border-t">
       <div className="max-w-6xl mx-auto px-5 xl:px-0 py-20">
         <p
           className="flex items-center gap-2 text-muted-foreground"
@@ -53,9 +53,9 @@ const Projects = () => {
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block border border-muted p-8 relative overflow-hidden after:absolute after:top-0 after:left-0 after:h-0.5 after:w-full after:bg-white after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
+              className="group flex flex-col border border-muted p-8 relative overflow-hidden after:absolute after:top-0 after:left-0 after:h-0.5 after:w-full after:bg-white after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
             >
-              <div className="flex items-start justify-between">
+              <div className="flex items-start justify-between shrink-0">
                 <div className="w-11 h-11 border-2 grid place-items-center shrink-0">
                   <project.icon className="size-5" />
                 </div>
@@ -68,11 +68,11 @@ const Projects = () => {
               <p className="text-sm text-white/80 mt-1.5 font-medium leading-snug">
                 {project.tagline}
               </p>
-              <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
+              <p className="text-sm text-muted-foreground mt-3 leading-relaxed mb-8">
                 {project.description}
               </p>
 
-              <div className="flex gap-6 mt-6 pt-5 border-t border-muted">
+              <div className="flex gap-6 pt-5 border-t border-muted mt-auto">
                 {project.metrics.map((m) => (
                   <div key={m.label}>
                     <p className="text-xs text-muted-foreground uppercase tracking-widest">

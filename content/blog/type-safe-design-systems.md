@@ -4,7 +4,6 @@ date: 2026-04-08
 excerpt: Why type-safe design systems reduce bugs, improve developer experience, and ship faster.
 ---
 
-# The Case for Type-Safe Design Systems
 
 A design system is only as good as its enforcement. Without types, eventually someone uses the wrong variant, passes a bad prop, or forgets a required state.
 

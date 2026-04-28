@@ -4,7 +4,6 @@ date: 2026-03-18
 excerpt: A practical checklist we run through before every launch to catch performance regressions.
 ---
 
-# Designing for Performance — A Developer's Checklist
 
 Performance isn't an audit at the end. It's a design constraint from the start. This checklist catches regressions before they ship.
 

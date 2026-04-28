@@ -4,7 +4,6 @@ date: 2026-04-18
 excerpt: A honest breakdown of Next.js App Router trade-offs after shipping five production applications.
 ---
 
-# Why We Chose Next.js App Router
 
 After five production apps, here's where App Router shines and where it still hurts.
 

@@ -62,7 +62,7 @@ const Header = () => {
             className={`block h-px w-5 bg-white transition-opacity ${open ? "opacity-0" : ""}`}
           />
           <span
-            className={`block h-px w-5 bg-white transition-transform ${open ? "-translate-y-[2.5px] -rotate-45" : ""}`}
+            className={`block h-px w-5 bg-white transition-transform ${open ? "translate-y-[-2.5px] -rotate-45" : ""}`}
           />
         </button>
       </div>

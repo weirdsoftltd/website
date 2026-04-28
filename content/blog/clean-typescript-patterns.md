@@ -4,7 +4,6 @@ date: 2026-04-05
 excerpt: TypeScript patterns that make our codebases more readable, safer, and easier to refactor.
 ---
 
-# Writing Clean TypeScript — Patterns We Use Daily
 
 TypeScript can be clean or it can be a tangled mess of generics. These patterns keep us in the first camp.
 

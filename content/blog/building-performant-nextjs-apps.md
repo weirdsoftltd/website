@@ -4,7 +4,6 @@ date: 2026-04-15
 excerpt: Practical tips for optimizing Next.js applications — from bundle splitting to image optimization and beyond.
 ---
 
-# Building Performant Next.js Apps
 
 Performance isn't optional. Users expect fast loads and smooth interactions. Here's what we've learned shipping production Next.js apps.
 

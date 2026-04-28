@@ -4,7 +4,6 @@ date: 2026-03-05
 excerpt: Why server state, URL state, and local state need different tools — and why one-size-fits-all solutions are obsolete.
 ---
 
-# Rethinking State Management in 2026
 
 The global store era is over. State management now follows a simple principle: put state where it belongs.
 

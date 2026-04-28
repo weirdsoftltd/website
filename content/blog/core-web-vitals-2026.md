@@ -4,7 +4,6 @@ date: 2026-04-22
 excerpt: A practical guide to hitting perfect Lighthouse scores with modern Next.js and real-world constraints.
 ---
 
-# Optimizing Core Web Vitals in 2026
 
 Core Web Vitals are ranking signals. More importantly, they're user experience signals. Here's our optimization playbook.
 
