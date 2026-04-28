@@ -22,7 +22,8 @@ const CTA = () => {
           plan, honest pricing, and zero fluff.
         </p>
         <div className="flex justify-center flex-wrap items-center gap-3 mt-10">
-          <Button asChild
+          <Button
+            asChild
             variant={"outline"}
             className="px-8 py-7 w-full sm:w-max uppercase text-lg font-bold border-white! hover:bg-white! hover:text-black"
           >

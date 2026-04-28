@@ -4,7 +4,7 @@ import { memo } from "react"
 import {
   AnimatePresence,
   motion,
-  Variants,
+  type Variants,
   type DOMMotionComponents,
   type MotionProps,
 } from "motion/react"
@@ -356,7 +356,6 @@ const TextAnimateBase = ({
     case "line":
       segments = children.split("\n")
       break
-    case "text":
     default:
       segments = [children]
       break
@@ -429,7 +428,7 @@ const TextAnimateBase = ({
             className={cn(
               by === "line" ? "block" : "inline-block whitespace-pre",
               by === "character" && "",
-              segmentClassName
+              segmentClassName,
             )}
             aria-hidden={accessible ? true : undefined}
           >

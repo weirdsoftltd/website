@@ -55,7 +55,7 @@ const FAQ = () => {
         </h4>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10">
-          {faqs.map((faq, i) => {
+          {faqs.map((faq) => {
             const isOpen = open === faq.q
             return (
               <div

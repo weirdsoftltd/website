@@ -1,6 +1,6 @@
 import { parse } from "comark"
-import fs from "fs"
-import path from "path"
+import fs from "node:fs"
+import path from "node:path"
 
 const blogDir = path.join(process.cwd(), "content/blog")
 
@@ -31,7 +31,9 @@ export async function getAllPosts(): Promise<BlogPost[]> {
       }
     }),
   )
-  return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  return posts.sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+  )
 }
 
 export async function getPost(slug: string) {

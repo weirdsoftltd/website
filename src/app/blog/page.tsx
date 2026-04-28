@@ -4,7 +4,8 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Blog — WEIRDSOFT",
-  description: "Thoughts on web development, architecture, and building things that matter.",
+  description:
+    "Thoughts on web development, architecture, and building things that matter.",
 }
 
 const BlogListing = async () => {

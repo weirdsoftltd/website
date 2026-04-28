@@ -186,10 +186,18 @@
   letter-spacing: 0.02em;
 }
 
-.prose-custom h1 { font-size: 2rem; }
-.prose-custom h2 { font-size: 1.5rem; }
-.prose-custom h3 { font-size: 1.25rem; }
-.prose-custom h4 { font-size: 1.125rem; }
+.prose-custom h1 {
+  font-size: 2rem;
+}
+.prose-custom h2 {
+  font-size: 1.5rem;
+}
+.prose-custom h3 {
+  font-size: 1.25rem;
+}
+.prose-custom h4 {
+  font-size: 1.125rem;
+}
 
 .prose-custom p {
   margin-bottom: 1.25em;
@@ -228,7 +236,7 @@
   font-weight: 700;
 }
 
-.prose-custom code {
+.prose-custom code:not(.shiki code) {
   background: var(--muted);
   color: white;
   padding: 0.15em 0.4em;
@@ -236,7 +244,7 @@
   border-radius: 2px;
 }
 
-.prose-custom pre {
+.prose-custom pre:not(.shiki) {
   background: var(--muted);
   padding: 1.25em;
   overflow-x: auto;
@@ -244,11 +252,20 @@
   border: 1px solid var(--border);
 }
 
-.prose-custom pre code {
+.prose-custom pre:not(.shiki) code {
   background: none;
   padding: 0;
   font-size: 0.8125rem;
   line-height: 1.6;
+}
+
+.prose-custom .shiki {
+  padding: 1.25em;
+  overflow-x: auto;
+  margin-bottom: 1.5em;
+  border: 1px solid var(--border);
+  font-size: 0.8125rem;
+  line-height: 1.7;
 }
 
 .prose-custom blockquote {

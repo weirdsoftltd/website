@@ -1,5 +1,6 @@
 import { render } from "comark/render"
 import { getPost, getAllSlugs } from "@/lib/blog"
+import { highlightCodeBlocks } from "@/lib/highlight"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import type { Metadata } from "next"
@@ -22,7 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const BlogPost = async ({ params }: Props) => {
   const { slug } = await params
   const tree = await getPost(slug)
-  const html = await render(tree, { format: "text/html" })
+  const html = await highlightCodeBlocks(
+    await render(tree, { format: "text/html" }),
+  )
 
   return (
     <div>
@@ -39,11 +42,14 @@ const BlogPost = async ({ params }: Props) => {
             {tree.frontmatter.title as string}
           </h1>
           <time className="inline-block text-sm text-muted-foreground mt-3">
-            {new Date(tree.frontmatter.date as string).toLocaleDateString("en-GB", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })}
+            {new Date(tree.frontmatter.date as string).toLocaleDateString(
+              "en-GB",
+              {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              },
+            )}
           </time>
         </div>
       </div>
