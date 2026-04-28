@@ -19,6 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
+  icons: "/favicon.svg",
   title: "WEIRDSOFT — Web That Works. Weird That Wins.",
   description:
     "We build high-performance digital architectures for brands that aren't afraid of being different. Precision code meets brutalist aesthetics.",

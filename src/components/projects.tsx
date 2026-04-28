@@ -1,5 +1,3 @@
-"use client"
-
 import { ArrowUpRight, Bot, Globe } from "lucide-react"
 import Link from "next/link"
 

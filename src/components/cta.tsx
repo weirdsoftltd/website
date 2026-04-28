@@ -1,4 +1,3 @@
-"use client"
 import Link from "next/link"
 import { Button } from "./ui/button"
 import { TextAnimate } from "./ui/text-animate"
