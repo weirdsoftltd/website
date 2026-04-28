@@ -29,7 +29,7 @@ const sections = [
   {
     title: "Your Rights",
     content:
-      "Under UK GDPR, you have the right to access, correct, delete, or port your personal data. You may also withdraw consent at any time. To exercise these rights, email hello@weirdsoft.co — we respond within 30 days.",
+      "Under UK GDPR, you have the right to access, correct, delete, or port your personal data. You may also withdraw consent at any time. To exercise these rights, email hello@weirdsoft.co.uk — we respond within 30 days.",
   },
   {
     title: "Changes to This Policy",

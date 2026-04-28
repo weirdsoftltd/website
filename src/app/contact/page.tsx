@@ -41,7 +41,7 @@ const ContactPage = () => {
 
   const handleSubmit = (data: ContactForm) => {
     window.open(
-      `mailto:hello@weirdsoft.co?subject=${encodeURIComponent(data.subject || "New Inquiry")}&body=${encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`)}`,
+      `mailto:hello@weirdsoft.co.uk?subject=${encodeURIComponent(data.subject || "New Inquiry")}&body=${encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`)}`,
     )
   }
 
@@ -49,7 +49,7 @@ const ContactPage = () => {
     {
       icon: Mail,
       label: "Email",
-      value: "hello@weirdsoft.co",
+      value: "hello@weirdsoft.co.uk",
       href: "mailto:hello@weirdsoft.co.uk",
     },
     {
