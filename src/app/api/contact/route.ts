@@ -2,8 +2,10 @@ import { Resend } from "resend"
 import ContactAdminEmail from "@/emails/contact-admin"
 import ContactAutoReplyEmail from "@/emails/contact-auto-reply"
 import { rateLimit } from "@/lib/rate-limit"
+import { getClientId } from "@/lib/get-ip"
+import { env } from "@/env"
 
-const resend = new Resend(process.env.RESEND_API_KEY as string)
+const resend = new Resend(env.RESEND_API_KEY)
 
 export async function POST(req: Request) {
   try {
@@ -16,12 +18,8 @@ export async function POST(req: Request) {
       )
     }
 
-    const ip =
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      req.headers.get("x-real-ip") ||
-      "unknown"
-
-    const { allowed, remaining, resetAt } = await rateLimit(`${ip}:${email}`)
+    const clientId = getClientId(req)
+    const { allowed, remaining, resetAt } = await rateLimit(clientId)
 
     if (!allowed) {
       const retryAfter = Math.ceil((resetAt - Date.now()) / 1000)
