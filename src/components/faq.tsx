@@ -19,7 +19,11 @@ const FAQ = () => {
       <h4 className="text-3xl md:text-5xl font-extrabold uppercase text-white mt-2">
         FAQ
       </h4>
-      <Accordion type="single" className="mt-5" collapsible>
+      <Accordion
+        type="single"
+        className="mt-5 grid grid-cols-2 gap-5"
+        collapsible
+      >
         <AccordionItem value="timeline">
           <AccordionTrigger className="text-lg sm:text-2xl text-white font-semibold">
             How long does it take to build a website?

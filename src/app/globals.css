@@ -167,3 +167,133 @@
 .ticker-animate {
   animation: ticker 20s linear infinite;
 }
+
+.prose-custom {
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.prose-custom h1,
+.prose-custom h2,
+.prose-custom h3,
+.prose-custom h4 {
+  color: white;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-top: 2.5em;
+  margin-bottom: 0.5em;
+  letter-spacing: 0.02em;
+}
+
+.prose-custom h1 { font-size: 2rem; }
+.prose-custom h2 { font-size: 1.5rem; }
+.prose-custom h3 { font-size: 1.25rem; }
+.prose-custom h4 { font-size: 1.125rem; }
+
+.prose-custom p {
+  margin-bottom: 1.25em;
+}
+
+.prose-custom a {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-custom a:hover {
+  opacity: 0.7;
+}
+
+.prose-custom ul,
+.prose-custom ol {
+  padding-left: 1.5em;
+  margin-bottom: 1.25em;
+}
+
+.prose-custom ul {
+  list-style-type: disc;
+}
+
+.prose-custom ol {
+  list-style-type: decimal;
+}
+
+.prose-custom li {
+  margin-bottom: 0.25em;
+}
+
+.prose-custom strong {
+  color: white;
+  font-weight: 700;
+}
+
+.prose-custom code {
+  background: var(--muted);
+  color: white;
+  padding: 0.15em 0.4em;
+  font-size: 0.875em;
+  border-radius: 2px;
+}
+
+.prose-custom pre {
+  background: var(--muted);
+  padding: 1.25em;
+  overflow-x: auto;
+  margin-bottom: 1.5em;
+  border: 1px solid var(--border);
+}
+
+.prose-custom pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.prose-custom blockquote {
+  border-left: 2px solid white;
+  padding-left: 1.25em;
+  margin: 1.5em 0;
+  font-style: italic;
+  color: white;
+}
+
+.prose-custom table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5em;
+  font-size: 0.875rem;
+}
+
+.prose-custom th {
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.75em 1em;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.prose-custom td {
+  padding: 0.75em 1em;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose-custom img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em 0;
+}
+
+.prose-custom hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+
+.prose-custom > *:first-child {
+  margin-top: 0;
+}

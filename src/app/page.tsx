@@ -3,8 +3,8 @@
 import CTA from "@/components/cta"
 import Expertise from "@/components/expertise"
 import FAQ from "@/components/faq"
-import { Footer } from "@/components/footer"
 import Hero from "@/components/hero"
+import Projects from "@/components/projects"
 import Ticker from "@/components/ticker"
 
 const page = () => {
@@ -13,9 +13,9 @@ const page = () => {
       <Hero />
       <Ticker />
       <Expertise />
+      <Projects />
       <FAQ />
       <CTA />
-      <Footer />
     </div>
   )
 }
