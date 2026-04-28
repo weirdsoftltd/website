@@ -3,7 +3,6 @@
 import { motion } from "motion/react"
 import Link from "next/link"
 import { AuroraText } from "./ui/aurora-text"
-import SpiralAnimation from "./spiral"
 import { Button } from "./ui/button"
 
 const containerVariants = {
@@ -26,7 +25,6 @@ const itemVariants = {
 const Hero = () => {
   return (
     <div className="relative overflow-hidden">
-      {/* Subtle grid bg */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
@@ -36,15 +34,14 @@ const Hero = () => {
         }}
       />
 
-      <div className="max-w-6xl mx-auto py-24 sm:py-32 grid xl:grid-cols-3 gap-5 px-5 xl:px-0 relative">
+      <div className="max-w-6xl mx-auto py-32 sm:py-40 px-5 xl:px-0 relative text-left">
         <motion.div
-          className="md:col-span-2"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
         >
           <motion.h1
-            className="font-extrabold uppercase text-white text-5xl sm:text-7xl md:text-8xl"
+            className="font-extrabold uppercase text-white text-5xl sm:text-7xl md:text-8xl leading-[0.95]"
             variants={itemVariants}
           >
             <span className="inline-block">Web that</span>
@@ -61,28 +58,28 @@ const Hero = () => {
           </motion.h1>
 
           <motion.p
-            className="mt-3 text-muted-foreground tracking-wide text-xs sm:text-base max-w-[40ch] md:leading-5 sm:leading-4.5"
+            className="mt-6 text-muted-foreground tracking-wide text-sm sm:text-base max-w-[50ch] leading-6"
             variants={itemVariants}
           >
             We build high-performance digital architectures for brands that
-            aren&apos;t afraid of being different. Precision code meets brutalist
-            aesthetics.
+            aren&apos;t afraid of being different. Precision code meets
+            brutalist aesthetics.
           </motion.p>
 
           <motion.div
-            className="flex flex-wrap items-center gap-3 mt-8"
+            className="flex flex-wrap items-center gap-4 mt-10"
             variants={itemVariants}
           >
             <Button
               asChild
               variant={"outline"}
-              className="px-6 py-6 uppercase text-sm font-bold border-white! hover:bg-white! hover:text-black!"
+              className="px-8 py-7 uppercase text-sm font-bold border-white! hover:bg-white! hover:text-black!"
             >
               <Link href={"/contact"}>Start a Project</Link>
             </Button>
             <Button
               variant={"ghost"}
-              className="px-6 py-6 uppercase text-sm font-bold text-muted-foreground hover:text-white"
+              className="px-8 py-7 uppercase text-sm font-bold border border-muted text-muted-foreground hover:text-white"
               onClick={() =>
                 document
                   .getElementById("projects")
@@ -92,15 +89,6 @@ const Hero = () => {
               See Our Work
             </Button>
           </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="relative hidden xl:grid place-items-center"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          <SpiralAnimation />
         </motion.div>
       </div>
     </div>
