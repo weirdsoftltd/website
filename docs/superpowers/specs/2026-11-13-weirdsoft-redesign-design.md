@@ -2,6 +2,20 @@
 
 Date: 2026-11-13
 
+> **Update 2026-11-13:** Focus changed. WEIRDSOFT is a software studio doing
+> web development, software development and Discord development. The home page
+> leads with a "What we do" services section (`services` in
+> `src/content/site.ts`); own products are shown after it as proof. "No
+> client work" copy was removed. Still no pricing.
+
+> **Update 2026-11-29:** Look changed to design idea #11 ("one big sentence"):
+> white page, Plus Jakarta Sans, hand-drawn orange accent (Caveat font + SVG
+> underline), centered hero. Added a blog: MDX posts in `src/content/blog/*.mdx`
+> exporting `metadata` {title, description, date}, read by
+> `src/content/posts.ts`, routes `/blog` and `/blog/[slug]`. Domain is
+> weirdsoft.co.uk; sitemap.xml and robots.txt added. Email assumed
+> hello@weirdsoft.co.uk (unconfirmed).
+
 ## Goal
 
 Replace the current dark, brutalist "web agency" site with a minimal, light

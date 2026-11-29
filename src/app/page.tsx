@@ -1,65 +1,117 @@
-import Image from "next/image";
+import { Cta } from "@/components/cta";
+import { LatestPosts } from "@/components/latest-posts";
+import { Process } from "@/components/process";
+import { ButtonLink } from "@/components/ui/button";
+import { Box, Browser, Chat, Code } from "@/components/ui/icons";
+import { Underline } from "@/components/ui/underline";
+import { company, products, services } from "@/content/site";
+
+/* One icon per entry in `services`, same order */
+const serviceIcons = [Browser, Code, Chat];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      {/* Hero */}
+      <section className="page-wrap flex flex-col items-center pt-20 pb-24 text-center sm:pt-32">
+        <div className="relative max-w-5xl">
+          {/* hand-written aside, decorative */}
+          <p
+            aria-hidden
+            className="absolute -top-14 right-0 hidden -rotate-6 font-hand text-3xl text-accent lg:block"
+          >
+            yes, really
+            <svg
+              aria-hidden="true"
+              width="60"
+              height="40"
+              viewBox="0 0 60 40"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              className="mt-1 ml-6"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <path d="M55 4C40 10 20 18 8 34M8 34l2-12M8 34l12-2" />
+            </svg>
           </p>
+          <h1 className="text-display font-semibold">
+            We build websites, software and Discord tools that{" "}
+            <Underline>just work.</Underline>
+          </h1>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+        <p className="mt-10 max-w-xl text-lg text-muted">{company.summary}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <ButtonLink href="/contact" size="lg">
+            Start a project
+          </ButtonLink>
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`mailto:${company.email}`}
+            className="inline-flex h-12 items-center rounded-md border border-line px-5 text-[15px] font-medium transition-colors hover:border-ink/25"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            {company.email}
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Services + products: grey panel so it reads apart from the timeline */}
+      <section
+        id="services"
+        aria-label="What we do"
+        className="page-wrap scroll-mt-24"
+      >
+        <div className="grid gap-px overflow-hidden rounded-lg bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((s, i) => {
+            const Icon = serviceIcons[i];
+            return (
+              <div key={s.title} className="bg-subtle p-7">
+                <span className="grid size-10 place-items-center rounded-md border border-line bg-surface">
+                  <Icon className="size-[18px]" />
+                </span>
+                <h2 className="mt-5 font-semibold">{s.title}</h2>
+                <p className="mt-1.5 text-sm text-muted">{s.short}</p>
+              </div>
+            );
+          })}
+          <div className="bg-subtle p-7">
+            <span className="grid size-10 place-items-center rounded-md border border-line bg-surface">
+              <Box className="size-[18px]" />
+            </span>
+            <h2 className="mt-5 font-semibold">Our products</h2>
+            <p className="mt-1.5 text-sm text-muted">
+              {products.map((p, i) => (
+                <span key={p.slug}>
+                  {i > 0 && " and "}
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="whitespace-nowrap underline decoration-ink/20 underline-offset-3 hover:text-ink hover:decoration-accent"
+                  >
+                    {p.name} ↗
+                  </a>
+                </span>
+              ))}
+              , on 23,000+ servers.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* How we work */}
+      <div className="mt-32">
+        <Process />
+      </div>
+
+      {/* Latest posts */}
+      <div className="mt-32">
+        <LatestPosts />
+      </div>
+
+      {/* Closing call to action */}
+      <div className="mt-32">
+        <Cta />
+      </div>
+    </>
   );
 }
