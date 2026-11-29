@@ -37,7 +37,7 @@ export function Plus(props: SVGProps<SVGSVGElement>) {
 
 export function Menu(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg aria-hidden="true" {...common} width={20} height={20} {...props}>
+    <svg aria-hidden="true" {...common} width={24} height={24} {...props}>
       <path d="M4 8h16M4 16h16" />
     </svg>
   );
@@ -45,7 +45,7 @@ export function Menu(props: SVGProps<SVGSVGElement>) {
 
 export function Close(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg aria-hidden="true" {...common} width={20} height={20} {...props}>
+    <svg aria-hidden="true" {...common} width={24} height={24} {...props}>
       <path d="M6 6l12 12M18 6 6 18" />
     </svg>
   );

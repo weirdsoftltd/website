@@ -14,7 +14,7 @@ export function Cta() {
         </h2>
         <a
           href={`mailto:${company.email}`}
-          className="group mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-b-2 border-ink pb-6 text-[clamp(1.75rem,5.5vw,4.75rem)] leading-none font-semibold tracking-[-0.045em] break-all"
+          className="group mt-4 flex items-center gap-3 border-b-2 border-ink pb-6 text-[clamp(1.35rem,6vw,4.75rem)] sm:gap-6 leading-none font-semibold tracking-[-0.045em] break-all"
         >
           {company.email}
           <ArrowUpRight className="size-[0.7em] shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />

@@ -36,7 +36,7 @@ export function SiteHeader() {
 
         <Dialog.Root open={open} onOpenChange={setOpen}>
           <Dialog.Trigger
-            className={`${buttonClass("ghost")} w-10 px-0 sm:hidden`}
+            className={`${buttonClass("ghost", "icon")} -mr-2 sm:hidden`}
             aria-label="Open menu"
           >
             <Menu />
@@ -49,7 +49,7 @@ export function SiteHeader() {
                   Menu
                 </Dialog.Title>
                 <Dialog.Close
-                  className={`${buttonClass("ghost")} w-10 px-0`}
+                  className={`${buttonClass("ghost", "icon")} -mr-2`}
                   aria-label="Close menu"
                 >
                   <Close />
