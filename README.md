@@ -1,6 +1,4 @@
-# WEIRDSOFT
-
-Websites, software and Discord tools that just work.
+<img src=".github/banner.png" alt="WEIRDSOFT: Websites, software and Discord tools that just work." width="100%" />
 
 WEIRDSOFT is a small software studio in London, founded in 2022.
 
